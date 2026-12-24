@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru" data-page="web">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Разработка сайтов в Йошкар-Оле — студия «Почерк»</title>
+<meta name="description" content="Поможем посетителю выбрать товар, записаться на услугу или оставить заявку с телефона. Срок от 3 недель. Йошкар-Ола и вся Россия.">
+<script>
+try {document.documentElement.dataset.theme = ({dark:'dark',light:'light'})[localStorage.appleTheme] || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}
+</script>
+<link rel="stylesheet" href="liquid-glass.css">
+<link rel="stylesheet" href="service.css">
+<link rel="stylesheet" href="forms.css">
+<link rel="stylesheet" href="paper.css"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="ink.css"></head>
+<body><svg width="0" height="0" style="position:absolute"><defs><path id="sign" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M6 33 Q-1 20 28 13 Q63 3 82 10 M38 12 Q28 41 15 60 M71 7 C61 24 36 74 64 53 L79 39 C62 66 90 62 94 41 C97 27 76 37 84 42 Q92 47 105 34 Q94 57 116 45 L126 32 Q109 68 131 51 C154 42 153 26 141 35 C128 45 132 68 162 43 M173 32 L143 78 M164 49 Q191 19 184 43 Q179 57 165 53 Q190 59 206 32 L193 55 M199 45 Q212 43 222 31 M200 45 C215 43 205 69 244 43"/></defs></svg>
+
+<header class="mast">
+<a href="./#home" aria-label="Почерк, на главную"><svg width="112" viewBox="0 0 250 82"><use href="#sign"/></svg></a>
+<nav><a href="./#services">← Услуги</a><button data-action="discuss" data-service="web">Обсудить проект ↗</button></nav>
+<select aria-label="Тема оформления" id="skin"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select>
+</header>
+<main class="showcase">
+<div class="copy">
+<h1>Разработка<br><em>сайтов.</em></h1>
+<p>Поможем посетителю выбрать товар, записаться на услугу или оставить заявку с телефона.</p>
+<strong>Ориентир — от 3 недель</strong>
+<div><button data-action="brief" data-service="web">Собрать бриф</button><a href="#demo">Попробовать ↓</a></div>
+</div>
+<div id="demo" tabindex="-1" role="region" aria-label="Интерактивная демонстрация">
+<div class="toolbar"><span>Демонстрация</span><button id="reset">Сбросить</button><button id="expand" aria-expanded="false">На весь экран</button></div>
+<div id="choices"></div>
+<div id="scene"></div>
+<div id="tools"></div>
+</div>
+<div class="scope"><h2>Что вы получите</h2><p>Структура лендинга, индивидуальный дизайн, адаптивная вёрстка и форма заявки.</p>
+<button data-action="concept" data-service="web">Получить бесплатную концепцию ↗</button></div>
+<a class="related" href="brand.html">Дизайн и брендинг ↗</a>
+<div class="credit" lang="en">designed by Dmitry Yagodarov</div></main>
+<script src="loop.js"></script><script src="liquid-glass.js"></script>
+<script src="service.js"></script>
+<script src="signature.js"></script><script src="actions.js"></script>
+<script src="paper.js"></script><script src="soft-scroll.js"></script></body></html>
+

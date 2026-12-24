@@ -1,0 +1,73 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Почерк — веб-студия</title>
+<script>
+const root=document.documentElement, system=matchMedia('(prefers-color-scheme: dark)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let theme='auto',intro=false;
+try {theme=localStorage.appleTheme||theme;intro=!localStorage.appleSeen&&!reduced.matches&&!location.hash;localStorage.appleSeen='yes'}catch{}
+function paint(){root.dataset.theme=theme==='auto'?(system.matches?'dark':'light'):theme}
+paint();system.onchange=paint;if(intro)root.classList.add('intro')
+</script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="liquid-glass.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="card.css"><link rel="stylesheet" href="forms.css"><link rel="stylesheet" href="paper.css"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="ink.css"></head>
+<body><svg width="0" height="0" style="position:absolute"><defs><path id="sign" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M6 33 Q-1 20 28 13 Q63 3 82 10 M38 12 Q28 41 15 60 M71 7 C61 24 36 74 64 53 L79 39 C62 66 90 62 94 41 C97 27 76 37 84 42 Q92 47 105 34 Q94 57 116 45 L126 32 Q109 68 131 51 C154 42 153 26 141 35 C128 45 132 68 162 43 M173 32 L143 78 M164 49 Q191 19 184 43 Q179 57 165 53 Q190 59 206 32 L193 55 M199 45 Q212 43 222 31 M200 45 C215 43 205 69 244 43"/></defs></svg>
+<div id="art"><canvas aria-hidden="true"></canvas></div>
+<a class="logo" href="#home" aria-label="Почерк, на главную"><svg viewBox="0 0 250 82"><use href="#sign"/></svg></a>
+<nav><button id="menu" aria-label="Меню" aria-expanded="false"><svg width="22" height="16"><path stroke="currentColor" stroke-width="1.7" d="M1 5h20M1 11h20"/></svg></button><div id="links"><a href="#home">Главная</a><a href="#about">О студии</a><a href="#services">Услуги</a><a href="#steps">Этапы</a><a href="#contacts">Контакты</a></div><button data-action="brief">Бриф</button><button data-action="discuss">Обсудить проект <span>↗</span></button></nav>
+<button id="mode" aria-label="Выбрать тему"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+<div id="themes" hidden><button data-mode="auto">Системная</button><button data-mode="light">Светлая</button><button data-mode="dark">Тёмная</button></div>
+<main>
+<section id="home"><article>
+<h1>Сайты с&nbsp;вашим <br><em>почерком.</em></h1>
+<p>Проектируем и разрабатываем сайты, которые отражают характер вашего бизнеса.</p>
+<div class="actions"><button data-action="concept">Получить бесплатную концепцию</button><button data-action="brief">Собрать бриф <span>↗</span></button></div></article>
+<a class="next" href="#about"><b>↓</b> О студии</a></section>
+<section id="about"><article><small>О студии</small><h2>У каждого дела <br>свой <em>характер.</em></h2><p>Для салона подберём шрифт и цвета, которые передают атмосферу места. А в форме записи поможем выбрать мастера и время в пару касаний.</p><button data-action="discuss">Обсудить проект <span>↗</span></button></article><a class="next" href="#services"><b>↓</b> Услуги</a></section>
+<section id="services"><article>
+<small>Услуги студии</small>
+<div id="switch"><button aria-pressed="true">Сайты</button><button aria-pressed="false">Брендинг</button></div>
+<div id="offer" aria-live="polite">
+<div>
+<h2>Разработка<br><em>сайтов</em></h2>
+<p>От лендинга до магазина с онлайн-записью. Продумываем структуру, рисуем макет и запускаем сайт.</p>
+<strong>Ориентир — от 3 недель</strong>
+<div class="actions"><a href="web.html">Подробнее ↗</a><button data-action="brief" data-service="web">Собрать бриф</button></div>
+</div>
+<div hidden>
+<h2>Дизайн<br><em>и брендинг</em></h2>
+<p>Создадим узнаваемый образ для сайта, упаковки и вывески. Разработаем логотип, подберём палитру и шрифты.</p>
+<strong>Ориентир — от 2 недель</strong>
+<div class="actions"><a href="brand.html">Подробнее ↗</a><button data-action="brief" data-service="brand">Собрать бриф</button></div>
+</div>
+</div>
+</article></section>
+<section id="steps"><div class="stage">
+<article><small>Как мы создаём сайт · <i id="number"></i> / 7</small>
+<h2 id="phase"></h2><p id="story"></p><div id="rail"></div></article>
+<div id="frameBox" aria-hidden="true"><div id="model">
+<svg viewBox="0 0 250 82"><use href="#sign"/></svg>
+<div id="sheet"></div>
+</div></div>
+</div></section>
+<section id="contacts"><article><small>Контакты</small><h2>Создадим<br>что-нибудь<br><em>вместе?</em></h2>
+<p>Йошкар-Ола · Работаем по всей России</p><button data-action="discuss">Обсудить проект ↗</button></article>
+<div id="card"><svg viewBox="0 0 250 82"><use href="#sign"/></svg><div>Веб-студия <b>Йошкар-Ола</b></div></div>
+<footer><a href="#home">↑ Наверх</a><a href="#services">Услуги</a><a href="#steps">Этапы</a><div class="credit" lang="en">designed by Dmitry Yagodarov</div></footer>
+</section></main>
+<div id="welcome"><svg viewBox="0 0 250 82"><use href="#sign"/></svg><button>Пропустить →</button></div>
+<script src="loop.js"></script><script src="liquid-glass.js"></script><script src="ribbon.js"></script>
+<script>
+const $=s=>document.querySelector(s),nav=$('nav'),menu=$('#menu'),themes=$('#themes'),mode=$('#mode');
+LiquidGlass.apply(nav,{blur:2,distortion:7});
+function fold(){menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}
+function closeThemes(){themes.hidden=true;mode.setAttribute('aria-expanded','false')}
+menu.onclick=()=>{menu.setAttribute('aria-expanded',nav.classList.toggle('open'))};
+mode.onclick=()=>{themes.hidden=!themes.hidden;mode.setAttribute('aria-expanded',!themes.hidden)};
+function mark(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',theme===b.dataset.mode))}
+themes.onclick=e=>{if(e.target.dataset.mode){theme=e.target.dataset.mode;paint();mark();closeThemes();mode.focus();try{localStorage.appleTheme=theme}catch{}}};mark();
+function stop(){intro=false;root.classList.remove('intro')}
+document.onclick=e=>{if(!mode.contains(e.target))closeThemes();if(!menu.contains(e.target))fold();stop()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeThemes();fold()}stop()});
+function scrollState(){root.classList.toggle('scrolled',scrollY>40);nav.classList.toggle('second',scrollY>$('#about').offsetTop*.52)}
+window.addEventListener('scroll',()=>{stop();scrollState()});scrollState();setTimeout(stop,2550)
+</script><script src="journey.js"></script><script src="signature.js"></script><script src="actions.js"></script><script src="paper.js"></script><script src="soft-scroll.js"></script><script src="notes.js"></script></body></html>
+
+
+

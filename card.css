@@ -1,0 +1,72 @@
+/* The signature stays in the same coordinate system as the incoming stroke. */
+#card {
+  --mx: 32%;
+  --my: 14%;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  color: #fff;
+  border: 1px solid #a9d6ff93;
+  background:
+    radial-gradient(ellipse 85% 90% at 90% 9%, #55acff85, transparent 75%),
+    radial-gradient(ellipse 88% 100% at 0 54%, #146effa6, transparent 76%),
+    linear-gradient(151deg, #235aff 1%, #103cd9 41%, #0a269a 75%, #071965);
+  box-shadow:
+    inset 0 1px 1px #fff9, inset 0 -1px 1px #89c2ff99,
+    inset 0 0 18px #9ce1ff38, 0 4px 9px #09289f16,
+    0 30px 55px -20px #133eb856;
+}
+[data-theme=dark] #card {
+  box-shadow: inset 0 1px 2px #fff9, inset 0 -1px 1px #69aeffad,
+    inset 0 0 27px #83d0ff38, 0 28px 70px -22px #123bff48;
+}
+#card::before, #card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+#card::before {
+  background: url("wave.svg") center / 100% 100% no-repeat;
+  opacity: .58;
+}
+#card::after {
+  background:
+    radial-gradient(ellipse 63% 86% at var(--mx) var(--my), #c3eaff44, transparent 76%),
+    linear-gradient(128deg, #eaffff38, #fff0 31%, #fff0 68%, #8fcaff12);
+}
+#card > svg {
+  position: absolute;
+  width: 60%;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--draw, 0);
+  filter: drop-shadow(0 3px 5px #00166c54);
+}
+#card > div {
+  position: absolute;
+  inset: auto 7% 10%;
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  font-size: clamp(11px, 3.75cqi, 21px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+#card > div::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: #d4ebff66;
+}
+#card b { order: 2; font-weight: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  #card::after { --mx: 32%; --my: 14%; }
+}

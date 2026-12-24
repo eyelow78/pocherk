@@ -1,0 +1,89 @@
+:root{--paper:#faf7ef;--ink:#201f21;--muted:#494641;--blue:#183fd1;--panel:#fffcf2e0;--p-rule:#69563427;--p-dot:#58452438;--p-red:#c66f5d47;--p-margin:3.4vw}
+:root[data-theme=dark]{--paper:#141823;--ink:#fffaf0;--muted:#d6d4cd;--blue:#8aafff;--panel:#171c2aeb;--p-rule:#b4caff2b;--p-dot:#afc4ff3a;--p-red:#ff98884d}
+body{isolation:isolate}
+body:before,body:after,.p-grid,.p-guides{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+body:before{background:radial-gradient(var(--p-dot) .86px,transparent .99px) center / 21px 21px}
+body:after{background:url("paper-grain.svg") repeat;opacity:.18;mix-blend-mode:multiply}
+[data-theme=dark] body:after{mix-blend-mode:screen;opacity:.065}
+.p-grid{background:linear-gradient(90deg,var(--p-rule) 1px,transparent 1px),linear-gradient(var(--p-rule) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse 43% 64% at 75% 51%,#000,transparent)}
+.p-guides{inset:0 var(--p-margin);border-inline:1px solid var(--p-rule)}
+.p-guides:before,.p-guides:after{content:'';position:absolute;top:0;height:100%}
+.p-guides:before{left:4px;border-right:1px solid var(--p-red)}
+.p-guides:after{inset:0 auto 0 -1px;width:6px;background:repeating-linear-gradient(transparent 0 13px,var(--p-rule) 13px 14px)}
+.logo{color:var(--blue)}
+main :is(h1,h2){font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.066em;line-height:1}
+main h1{font-size:6.7vw}
+main :is(h1,h2) em{font-style:italic;letter-spacing:-.07em}
+:is(#home,#about,#contacts) article em{position:relative;display:inline-block}
+.p-mark{position:absolute;left:-3%;top:94%;width:109%;height:27%;stroke:var(--blue);fill:none;stroke-width:2.5;overflow:visible;stroke-linecap:round;pointer-events:none}
+.p-mark path{stroke-dasharray:1;stroke-dashoffset:1}
+.p-show .p-mark path{animation:p-write 1s .15s cubic-bezier(.26,.5,.25,1) forwards}
+@keyframes p-write{to{stroke-dashoffset:0}}
+#home article:before,main article>small,.p-index,.p-inks{font:500 12px/1.35 Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#home article:before{content:'Веб-студия  /  Йошкар-Ола';display:block;margin-bottom:2.2em}
+#home article>p{margin-top:2.25em}
+#home article .actions button,#offer .actions a,main article [data-action=discuss]{border-radius:9px}
+#home article [data-action=concept]{box-shadow:0 3px 0 #102593;background:var(--blue);color:var(--paper)}
+#home article [data-action=brief]{padding-inline:6px}
+#home article [data-action=brief]:hover{text-decoration-style:wavy;text-underline-offset:6px}
+.p-inks,.p-index{position:fixed;pointer-events:none;z-index:1}
+.p-index{top:50%;left:.65vw;writing-mode:vertical-rl;translate:0 -50%;padding:.65em .32em;background:var(--paper)}
+.p-inks{right:6%;bottom:5.5vh;display:flex;align-items:center;gap:1em}
+.p-inks svg{width:102px;height:32px;rotate:-5deg}
+.p-inks path{stroke-width:3;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.p-inks path:first-child{stroke:var(--ink)}
+.p-inks path:nth-child(2){stroke:#2853e2}
+.p-inks path:last-child{stroke:#99bfff}
+.p-inks[hidden]{display:none}
+#phase{font-size:4.9vw;letter-spacing:-.055em}
+@media(min-width:781px) and (max-width:1000px){:root{--p-margin:1.95vw}.p-index{display:none}}
+@media(max-width:780px),(max-aspect-ratio:4/5){
+ :root{--p-margin:2.3vw}
+ main h1{font-size:min(12.5vw,7.6svh)}
+ #phase{font-size:min(8.6vw,6svh)}
+ #home article:before{font-size:10px;margin-bottom:1.25em}
+ #home article>p{margin-top:1.6em}
+ .p-index,.p-inks{display:none}
+ .p-grid{mask-image:linear-gradient(transparent 40%,#000 90%)}
+ #home .actions{gap:4px}
+ .p-mark{stroke-width:3.4}
+}
+@media(max-height:730px){#home article:before{display:none}.p-inks{bottom:3%}}
+@media(max-height:575px){.p-inks,.p-index{display:none}#home article>p{margin-block:1.1em .65em}main h1{font-size:min(7vw,10.5svh)}}
+@media(max-height:575px) and (max-width:559px){main h1{font-size:11.5vw}}
+@media(prefers-reduced-motion:reduce){.p-mark path{stroke-dashoffset:0}}
+
+.copy h1{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.copy em{font-style:italic}
+@media(max-width:780px),(max-aspect-ratio:4/5){.copy h1{font-size:10.3vw}}
+
+/* The drawn ink follows the left rule without moving the content. */
+.p-progress{position:absolute;inset:0 auto 0 -4px;width:8px;color:var(--blue)}
+.p-progress svg{display:block;width:100%;height:100%;overflow:visible}
+.p-progress path{stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--written,0))}
+.p-progress i{position:absolute;left:50%;top:clamp(5px,calc(100% * var(--written,0)),100% - 5px);width:7px;height:7px;background:currentColor;border-radius:50% 50% 50% 1px;transform:translate(-50%,-50%) rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){.p-progress{display:none}}
+.pen-note {
+  position:fixed; z-index:1; pointer-events:none; overflow:visible;
+  fill:none; stroke:var(--blue); stroke-linecap:round; stroke-linejoin:round;
+  stroke-width:1.8; rotate:-5deg; top:max(119px,20vh);
+}
+.pen-note path {visibility:hidden;stroke-dasharray:1 2;stroke-dashoffset:1}
+.pen-hero {left:41%;width:clamp(202px,20vw,335px)}
+.pen-detail {left:49%;width:clamp(103px,10vw,165px)}
+.pen-choice {left:41%;width:clamp(118px,11vw,194px)}
+#contacts article button {position:relative}
+.pen-contact {position:absolute;left:115%;top:10%;width:clamp(119px,11vw,184px)}
+.pen-check {position:absolute;top:calc(50% + 12px);left:50%;translate:-50%;width:9px;stroke-width:2.6}
+@media(max-width:780px),(max-aspect-ratio:4/5){
+ .pen-hero,.pen-detail,.pen-choice {top:auto;bottom:calc(88px + env(safe-area-inset-bottom));left:auto;right:9%}
+ .pen-hero {width:min(56vw,240px)}
+ .pen-detail {width:102px;right:auto;left:7%;bottom:calc(79px + env(safe-area-inset-bottom))}
+ .pen-choice {width:124px}
+ .pen-hero path:nth-last-child(-n+2),.pen-detail path:nth-last-child(-n+2) {display:none}
+ .pen-contact {top:calc(100% + 14px);left:51%;width:120px}
+ .pen-check {width:7px}
+}
+@media(max-height:740px) and (max-width:780px),(max-height:650px){
+ .pen-note:not(.pen-check){display:none}
+}

@@ -1,0 +1,67 @@
+/* One tapered pen stroke, revealed along its length. */
+:where(#links a, nav [data-action], article [data-action], #sheet button, #offer a,
+  #switch button, .mast nav a, .copy a, .copy button, .scope button,
+  .related, #scene button, .toolbar button, #choices button, #tools button, #request button:not(.dismiss), #welcome button) {
+  position: relative;
+  --pen-width: 77%;
+  --pen-y: 5px;
+  transition: color .2s, background-color .25s, border-color .25s, transform .25s;
+}
+:where(#links a, nav [data-action], article [data-action], #sheet button, #offer a,
+  #switch button, .mast nav a, .copy a, .copy button, .scope button,
+  .related, #scene button, .toolbar button, #choices button, #tools button, #request button:not(.dismiss), #welcome button)::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  width: var(--pen-width);
+  height: 6px;
+  left: calc((100% - var(--pen-width)) / 2);
+  bottom: var(--pen-y);
+  background: currentColor;
+  mask: url("stroke.svg") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .18s ease-in;
+}
+.mast nav a, .copy a, .scope button {--pen-y:-7px; --pen-width:100%}
+.related {--pen-y:13px; --pen-width:min(100%, 9em)}
+.related::after {left:auto; right:0}
+#switch button {--pen-y:-3px; --pen-width:100%}
+#switch button[aria-pressed=true]::after {display:none}
+#home article [data-action=brief]:hover, .actions [data-action=brief]:hover {text-decoration:none}
+.actions [data-action=brief] {--pen-y:12%}
+#home [data-action=concept], .copy button {--pen-y:14%}
+#request button:not(.dismiss) {--pen-width:min(65%, 7em)}
+#request :is(button:not(.dismiss),input,textarea):is(:hover,:focus-visible):enabled {border-color:var(--blue)}
+#themes button:is(:hover,:focus-visible) {background:var(--lens)}
+#skin:is(:hover,:focus-visible), #switch button:hover {color:var(--blue)}
+
+#choices button, #tools button, #sheet button {--pen-y:2px}
+@media (prefers-reduced-motion:no-preference) {
+  :is(a,button:enabled):not(:where(#rail button,#themes button)):focus-visible::after {
+    clip-path: inset(0);
+    transition: clip-path .38s cubic-bezier(.32,.06,.18,1);
+  }
+  @media (hover:hover) and (pointer:fine) {
+    :is(a,button:enabled):not(:where(#rail button,#themes button)):hover::after {
+      clip-path: inset(0);
+      transition: clip-path .38s cubic-bezier(.32,.06,.18,1);
+    }
+    [data-action] > span {display:inline-block}
+    [data-action] > span, .next b, #mode svg, #menu svg, #rail button::after, #request .dismiss {
+      transition: translate .32s, rotate .38s, scale .3s, background-color .24s, color .24s;
+    }
+    [data-action]:hover > span {translate:3px -3px}
+    .next:hover b {translate:0 4px; background:var(--blue); color:var(--paper)}
+    #rail button:hover::after {scale:1.32}
+    #mode:hover svg {rotate:180deg}
+    #menu:hover svg {scale:1.15 1.4}
+    #request .dismiss:hover {rotate:90deg}
+  }
+}
+@media (max-width:780px) {
+  .mast nav a, .copy a {--pen-y:5px}
+}
+@media (hover:none), (pointer:coarse) {
+  :is(button, a, summary) {transition:none !important}
+  button:active {transform:none}
+}
